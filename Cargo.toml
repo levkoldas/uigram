@@ -1,0 +1,143 @@
+[package]
+name = "uigram"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Declarative, recoverable interfaces for Telegram bots"
+repository = "https://github.com/levkoldas/uigram"
+license = "GPL-3.0-only"
+exclude = ["/tools", "/examples-consumer"]
+
+[lib]
+doctest = false
+
+[workspace]
+members = ["tools", "tools/bot-api-sim"]
+default-members = ["."]
+exclude = ["examples-consumer"]
+resolver = "3"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+
+[features]
+default = ["telegram", "redb", "security"]
+telegram = ["dep:grammers-client", "dep:grammers-session", "dep:md5", "dep:moka", "moka/future", "dep:rustix"]
+redb = ["dep:redb", "dep:rustix", "dep:smallvec"]
+postgres = ["dep:sqlx"]
+redis = ["dep:deadpool-redis"]
+security = ["dep:hmac", "dep:ed25519-dalek"]
+archive = ["dep:memchr", "dep:tempfile"]
+assets = ["dep:object_store", "dep:tempfile", "dep:moka", "moka/future", "moka/sync", "tokio-util/io", "dep:rustix"]
+assets-aws = ["assets", "object_store/aws"]
+assets-azure = ["assets", "object_store/azure"]
+assets-gcp = ["assets", "object_store/gcp"]
+localization = ["dep:fluent-bundle", "dep:unic-langid"]
+bot-api = ["dep:frankenstein", "dep:httpdate", "dep:mime", "dep:reqwest", "dep:subtle", "tokio-util/io", "dep:rustix"]
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.23"
+base64-simd = "0.8"
+bytes = { version = "1", features = ["serde"] }
+flate2 = { version = "1.1.11", default-features = false, features = ["zlib"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value", "float_roundtrip"] }
+rmp = "0.8.15"
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+imagesize = "0.15"
+jiff = { version = "1.0.2", default-features = false, features = ["std", "serde", "tzdb-bundle-always", "perf-inline"] }
+thiserror = "2"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2.5.8"
+grammers-client = { version = "0.12", optional = true, default-features = false }
+grammers-session = { version = "0.12", optional = true, default-features = false, features = ["serde"] }
+md5 = { version = "0.8.1", optional = true }
+redb = { version = "5.0", optional = true }
+smallvec = { version = "1", optional = true }
+sqlx = { version = "0.9", optional = true, default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres"] }
+deadpool-redis = { version = "0.23", optional = true, default-features = false, features = ["rt_tokio_1", "script", "tokio-rustls-comp", "tls-rustls-webpki-roots"] }
+hmac = { version = "0.13", optional = true }
+ed25519-dalek = { version = "3.0.0", optional = true, default-features = false, features = ["fast"] }
+sha2 = "0.11"
+memchr = { version = "2", optional = true }
+tempfile = { version = "3", optional = true }
+object_store = { version = "0.14.2", optional = true, default-features = false, features = ["fs", "tokio"] }
+moka = { version = "0.12.16", optional = true }
+fluent-bundle = { version = "0.16", optional = true }
+unic-langid = { version = "0.9", optional = true }
+frankenstein = { version = "0.53", optional = true, default-features = false, features = ["trait-async"] }
+httpdate = { version = "1.0.3", optional = true }
+mime = { version = "0.3.18", optional = true }
+reqwest = { version = "0.13.5", optional = true, default-features = false, features = ["rustls", "stream"] }
+subtle = { version = "2.6", optional = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs"], optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.8", features = ["async_tokio"], default-features = false }
+hdrhistogram = { version = "7.6.0", default-features = false }
+tempfile = "3"
+tokio = { version = "1.54", features = ["signal", "test-util"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[[bench]]
+name = "rendering"
+harness = false
+
+[[bench]]
+name = "workloads"
+harness = false
+
+[[bench]]
+name = "uploads"
+harness = false
+required-features = ["assets", "bot-api"]
+
+[[bench]]
+name = "native"
+harness = false
+required-features = ["telegram"]
+
+[[bench]]
+name = "domains"
+harness = false
+required-features = ["telegram"]
+
+[[bench]]
+name = "load"
+harness = false
+required-features = ["telegram"]
+
+[[example]]
+name = "http_runtime"
+required-features = ["bot-api", "redb"]
+
+[[example]]
+name = "offline_archive"
+required-features = ["archive"]
+
+[[example]]
+name = "offline_assets"
+required-features = ["assets"]
+
+[[example]]
+name = "offline_held"
+required-features = ["redb"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+
+[package.metadata.docs.rs]
+all-features = true

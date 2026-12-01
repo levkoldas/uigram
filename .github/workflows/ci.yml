@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustc --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: false
+          save-if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+      - run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev fonts-dejavu-core
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
+      - run: cargo doc --locked -p uigram --all-features --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo package --locked -p uigram
+
+  features:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: core
+            features: none redb security localization archive assets
+          - group: adapters
+            features: telegram bot-api assets,bot-api assets,telegram
+          - group: backends
+            features: postgres redis assets-aws assets-azure assets-gcp all
+    env:
+      RUSTUP_TOOLCHAIN: '1.99.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.group }}
+          cache-bin: false
+          save-if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+      - name: Check isolated feature sets
+        env:
+          FEATURE_SETS: ${{ matrix.features }}
+        run: |
+          read -ra sets <<< "$FEATURE_SETS"
+          for features in "${sets[@]}"; do
+            echo "Checking $features"
+            case "$features" in
+              none) cargo check --locked -p uigram --no-default-features ;;
+              all) cargo check --locked -p uigram --all-features --all-targets ;;
+              *) cargo check --locked -p uigram --no-default-features --features "$features" ;;
+            esac
+          done
+
+  consumer:
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: '1.99.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: examples-consumer -> target
+          cache-bin: false
+          save-if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+      - run: cargo check --locked --manifest-path examples-consumer/Cargo.toml

@@ -1,0 +1,99 @@
+{
+  "official_url": "https://core.telegram.org/bots/api",
+  "bot_api_version": "10.4",
+  "sdk": "frankenstein",
+  "sdk_version": "0.53.0",
+  "official_method_count": 193,
+  "sdk_method_count": 193,
+  "official_inventory_sha256": "f1fd5daf2dc7e66159f3c61be0d2ccc819e4be1a4134955a21b867df31381757",
+  "sdk_inventory_sha256": "6b12e1d001bce52f116abbd458af45e3760d6077f1eaf6cdd71d2f70fcaa90cb",
+  "missing_methods": [],
+  "extra_methods": [],
+  "parameter_differences": {
+    "convertGiftToStars": {
+      "missing": [
+        "owned_gift_id"
+      ],
+      "extra": [
+        "owner_gift_id"
+      ],
+      "required_mismatch": []
+    },
+    "declineSuggestedPost": {
+      "missing": [
+        "comment"
+      ],
+      "extra": [
+        "send_date"
+      ],
+      "required_mismatch": []
+    },
+    "getStarTransactions": {
+      "missing": [],
+      "extra": [],
+      "required_mismatch": [
+        "limit",
+        "offset"
+      ]
+    },
+    "sendLivePhoto": {
+      "missing": [
+        "live_photo"
+      ],
+      "extra": [
+        "media"
+      ],
+      "required_mismatch": []
+    },
+    "sendMessageDraft": {
+      "missing": [],
+      "extra": [],
+      "required_mismatch": [
+        "draft_id",
+        "text"
+      ]
+    },
+    "setMessageReaction": {
+      "missing": [],
+      "extra": [],
+      "required_mismatch": [
+        "reaction"
+      ]
+    },
+    "setMyDefaultAdministratorRights": {
+      "missing": [],
+      "extra": [],
+      "required_mismatch": [
+        "rights"
+      ]
+    },
+    "transferBusinessAccountStars": {
+      "missing": [
+        "star_count"
+      ],
+      "extra": [
+        "start_count"
+      ],
+      "required_mismatch": []
+    },
+    "transferGift": {
+      "missing": [
+        "owned_gift_id"
+      ],
+      "extra": [
+        "owner_gift_id"
+      ],
+      "required_mismatch": []
+    },
+    "upgradeGift": {
+      "missing": [
+        "owned_gift_id"
+      ],
+      "extra": [
+        "owner_gift_id"
+      ],
+      "required_mismatch": []
+    }
+  },
+  "note": "Structural method/parameter audit only; SDK availability is distinct from renderer coverage, semantic validation and live-account verification."
+}

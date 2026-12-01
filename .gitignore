@@ -1,0 +1,60 @@
+# Rust / Cargo build output
+/target/
+/examples-consumer/target/
+**/*.rs.bk
+
+# Cargo.lock is intentionally tracked: CI builds with --locked.
+
+# Local runtime state written by examples, benches and manual runs
+# (examples/telegram_screen.rs opens telegram.session in the working directory)
+*.session
+*.session.*
+*.redb
+*.redb.*
+
+# Local secrets
+.env
+.env.*
+!.env.example
+/.envrc
+/.direnv/
+
+# Generated reports and private local artifacts
+/artifacts/
+/replay.html
+
+# Local benchmark reports written by uigram-tools
+/crash-recovery-report.json
+/database-queues.json
+/database-uploads.json
+/domains-report.json
+/load-report.json
+/load-report.png
+/load-report.svg
+/load-soak-report.json
+/native-crash-report.json
+/native-report.json
+/outbound-crash-report.json
+/upload-report.json
+/workload-report.json
+
+# Logs and patch leftovers
+*.log
+*.orig
+*.rej
+/*.patch
+/*.diff
+
+# Editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

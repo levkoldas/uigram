@@ -1,0 +1,23 @@
+[package]
+name = "uigram-showcase-template"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+license = "GPL-3.0-only"
+
+[[bin]]
+name = "uigram-showcase-template"
+test = false
+
+[dependencies]
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "signal"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uigram = { path = "..", default-features = false, features = ["bot-api", "redb"] }
+
+[profile.release]
+lto = "thin"

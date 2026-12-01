@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="402" viewBox="0 0 760 402" role="img" aria-labelledby="title description">
+  <title id="title">Uigram: from update to confirmed screen</title>
+  <desc id="description">An adapter admits a Telegram update to the scoped inbox. The runtime claims the next event and calls the app handler, which returns a desired screen. The render engine saves intent to the store before sending only necessary changes to Telegram, then checkpoints confirmed outcomes.</desc>
+  <style>
+    svg { font-family: system-ui, sans-serif; }
+    .heading { fill: #302019; font-size: 27px; font-weight: 720; }
+    .label { fill: #38241a; font-size: 19px; font-weight: 690; }
+    .detail { fill: #694d3f; font-size: 15px; }
+    .tag { fill: #a54011; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+    .app { fill: #803009; }
+    .card { fill: #fff7f0; stroke: #e8cbb7; }
+    .edge { fill: none; stroke: #9c654a; stroke-width: 2; marker-end: url(#arrow); }
+    .trace { fill: none; stroke: #c64813; stroke-width: 3; stroke-linecap: round;
+      stroke-dasharray: .65 99.35; stroke-dashoffset: 1; opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: traverse 4.6s linear 1; }
+    }
+    @keyframes traverse {
+      0% { stroke-dashoffset: 1; opacity: 0; }
+      5%, 92% { opacity: 1; }
+      98%, 100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="m1 1 6 3-6 3" fill="none" stroke="#9c654a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="400" rx="24" fill="#fff" stroke="#e8cbb7" stroke-width="2"/>
+  <text x="28" y="33" class="tag">UIGRAM / ARCHITECTURE</text>
+  <text x="28" y="65" class="heading">From update to confirmed screen</text>
+
+  <path class="edge" d="M251 144H271"/>
+  <path class="edge" d="M488 144H508"/>
+  <path class="edge" d="M626 193V220"/>
+  <path class="edge" d="M509 270H489"/>
+  <path class="edge" d="M272 270H252"/>
+  <path class="edge" stroke-dasharray="4 3" d="M380 316V334"/>
+
+  <g transform="translate(28 98)">
+    <rect class="card" width="220" height="92" rx="13"/>
+    <text x="16" y="24" class="tag">01 / INGRESS</text>
+    <text x="16" y="51" class="label">Telegram update</text>
+    <text x="16" y="75" class="detail">Bot API or MTProto</text>
+  </g>
+  <g transform="translate(275 98)">
+    <rect class="card" width="210" height="92" rx="13"/>
+    <text x="16" y="24" class="tag">02 / ADMISSION</text>
+    <text x="16" y="51" class="label">Scoped inbox</text>
+    <text x="16" y="75" class="detail">Persist before ack</text>
+  </g>
+  <g transform="translate(512 98)">
+    <rect class="card" width="220" height="92" rx="13"/>
+    <text x="16" y="24" class="tag">03 / DISPATCH</text>
+    <text x="16" y="51" class="label">Runtime</text>
+    <text x="16" y="75" class="detail">Claim next event in scope</text>
+  </g>
+  <g transform="translate(512 224)">
+    <rect width="220" height="92" rx="13" fill="#ffead9" stroke="#d68e65"/>
+    <text x="16" y="24" class="tag app">04 / YOUR CODE</text>
+    <text x="16" y="51" class="label">App handler</text>
+    <text x="16" y="75" class="detail">State + desired screen</text>
+  </g>
+  <g transform="translate(275 224)">
+    <rect class="card" width="210" height="92" rx="13"/>
+    <text x="16" y="24" class="tag">05 / RECONCILIATION</text>
+    <text x="16" y="51" class="label">Render engine</text>
+    <text x="16" y="75" class="detail">Diff; journal before I/O</text>
+  </g>
+  <g transform="translate(28 224)">
+    <rect class="card" width="220" height="92" rx="13"/>
+    <text x="16" y="24" class="tag">06 / DELIVERY</text>
+    <text x="16" y="51" class="label">Telegram</text>
+    <text x="16" y="75" class="detail">Send, edit, or delete</text>
+  </g>
+
+  <rect x="28" y="336" width="704" height="46" rx="12" fill="#fff7f0" stroke="#e8cbb7"/>
+  <text x="44" y="364" class="tag">STORE</text>
+  <text x="109" y="364" class="detail">Scoped state, inbox, render intent, and confirmed outcomes</text>
+
+  <path class="trace" pathLength="100" d="M43 183H246Q249 183 249 180V150Q249 144 255 144H267Q274 144 274 151V177Q274 183 280 183H479Q486 183 486 176V150Q486 144 492 144H505Q511 144 511 151V177Q511 183 518 183H619Q626 183 626 190V217Q626 224 633 224H721Q726 224 726 230V303Q726 309 720 309H518Q511 309 511 302V276Q511 270 505 270H492Q486 270 486 276V302Q486 309 479 309H281Q274 309 274 302V276Q274 270 268 270H255Q249 270 249 276V302Q249 309 242 309H43"/>
+</svg>

@@ -1,0 +1,21 @@
+name: Upstream compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 4 * * 1'
+permissions:
+  contents: read
+env:
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+jobs:
+  fresh-resolution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup update stable
+      - run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev fonts-dejavu-core
+      - run: cargo +stable update
+      - run: cargo +stable check --locked --workspace --all-features --all-targets
+      - run: cargo +stable run --locked -p uigram-tools -- check-schema --check
+      - run: cargo +stable run --locked -p uigram-tools -- check-bot-api --check

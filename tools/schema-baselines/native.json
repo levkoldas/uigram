@@ -1,0 +1,15 @@
+{
+  "grammers_version": "0.12.0",
+  "grammers_layer": 233,
+  "grammers_schema_sha256": "7879d72bd1fea882dec68cc6f6e7d620864354cd27490acc1d32acdcfc686dae",
+  "telegram_development_layer": 233,
+  "telegram_schema_sha256": "7879d72bd1fea882dec68cc6f6e7d620864354cd27490acc1d32acdcfc686dae",
+  "bot_api_version": "10.4",
+  "upstream_url": "https://raw.githubusercontent.com/telegramdesktop/tdesktop/dev/Telegram/SourceFiles/mtproto/scheme/api.tl",
+  "bot_api_url": "https://core.telegram.org/bots/api-changelog.md",
+  "missing_methods": [],
+  "changed_methods": [],
+  "missing_types": [],
+  "changed_types": [],
+  "note": "Development schema coverage is distinct from bot permission and framework wrapper coverage."
+}

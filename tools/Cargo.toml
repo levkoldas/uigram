@@ -1,0 +1,42 @@
+[package]
+name = "uigram-tools"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+license = "GPL-3.0-only"
+
+[lib]
+test = false
+doctest = false
+
+[[bin]]
+name = "uigram-tools"
+test = false
+
+[dependencies]
+anyhow = "1.0.104"
+clap = { version = "4.6.9", features = ["derive"] }
+jiff = "1.0.2"
+plotters = { version = "0.3.7", default-features = false, features = ["bitmap_backend", "line_series", "svg_backend", "ttf"] }
+png = "0.17.16"
+proc-macro2 = { version = "1", features = ["span-locations"] }
+regex = "1.13.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls"] }
+scraper = { version = "0.29.0", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.11"
+syn = { version = "3.0.10", features = ["full"] }
+tempfile = "3"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["event", "fs", "process"] }
+signal-hook = { version = "0.4.6", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
